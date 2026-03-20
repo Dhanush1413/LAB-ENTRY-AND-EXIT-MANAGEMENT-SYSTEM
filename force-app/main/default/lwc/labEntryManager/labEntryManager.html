@@ -1,0 +1,37 @@
+<template>
+    <lightning-card title="Lab Entry System">
+
+        <div class="slds-m-around_medium">
+
+            <lightning-combobox
+                label="Select Student"
+                value={selectedStudent}
+                options={studentOptions}
+                onchange={handleStudentChange}>
+            </lightning-combobox>
+
+            <lightning-combobox
+                label="Select Laboratory"
+                value={selectedLab}
+                options={labOptions}
+                onchange={handleLabChange}>
+            </lightning-combobox>
+
+            <lightning-button 
+                label="Enter Lab" 
+                variant="brand"
+                onclick={handleEntry}
+                class="slds-m-top_medium">
+            </lightning-button>
+
+        </div>
+
+        <lightning-datatable
+            key-field="Id"
+            data={logs}
+            columns={columns}
+            onrowaction={handleRowAction}>
+        </lightning-datatable>
+
+    </lightning-card>
+</template>
